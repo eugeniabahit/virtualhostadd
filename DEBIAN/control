@@ -1,0 +1,16 @@
+Package: virtualhostadd
+Version: 2.0.0
+Architecture: all
+Maintainer: Eugenia Bahit <contact@eugeniabahit.co.uk>
+Priority: optional
+Section: admin
+Source: https://gitlab.com/eugeniabahit/virtualhostadd
+Depends: apache2, python3 (>=3.2), php (>=7)
+Recommends: python3-pip
+Suggests: bzr
+Description: A tool for managing virtual hosts on Apache.
+ VirtualHostAdd is a command-line utility that simplifies the process of
+ adding virtual hosts to the Apache HTTP Server. It automates configuration
+ and creates the necessary directory structure, ensuring a well-organised
+ architecture for web directories. Additionally, it can add a TLS certificate
+ to the virtual host when needed.

@@ -1,0 +1,13 @@
+<VirtualHost *:80>
+    Header set Content-Security-Policy "default-src 'self'"
+    ServerName SERVERNAME
+    ServerAlias www.SERVERNAME
+
+    DocumentRoot /srv/websites/SERVERNAME/application
+    ErrorLog /srv/websites/SERVERNAME/logs/errors.log
+    CustomLog /srv/websites/SERVERNAME/logs/access.log combined
+
+    <Directory "/srv/websites/SERVERNAME/application">
+        Options -Indexes
+    </Directory>
+</VirtualHost>
