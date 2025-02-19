@@ -1,4 +1,4 @@
-#!/usr/bin/env sh
+#!/usr/bin/env bash
 #===============================================================================
 #    VirtualHostAdd v2.0
 #    Adding a Virtual Host to the Apache HTTP Server including the file

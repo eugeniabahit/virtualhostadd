@@ -19,10 +19,11 @@ from funcs import create_vhost
 
 argp = ArgumentParser(
     prog='vhostadd',
-    version='2.0',
     description='Add a new VirtualHost to the Apache HTTP Server',
     epilog='(C) Copyright 2014-2025 Eugenia Bahit - GPL v3.0'
 )
+
+argp.add_argument('--version', '-v', action='version', version='%(prog)s 2.0.1-beta')
 
 # ServerName argument
 argp.add_argument(

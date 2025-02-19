@@ -1,4 +1,4 @@
-#!/usr/bin/env sh
+#!/usr/bin/env bash
 #===============================================================================
 #    VirtualHostAdd v2.0
 #    Adding a Virtual Host to the Apache HTTP Server including the file
@@ -24,6 +24,13 @@ function get_new_owner()  {
 }
 
 main_folder="/srv/websites/$1"
+echo "Please note that the main folder should be enabled in the
+/etc/apache2/apache2.conf file"
+read -p "Main folder to host websites (Default: /srv/websites): " preferred_folder
+
+if [ "$preferred_folder" != "" ]; then
+    main_folder="$preferred_folder/$1"
+fi
 echo "The directory $main_folder will be created."
 read -p "Do you want to initialise a Bazaar repository on it? (y/n) " bazaar
 

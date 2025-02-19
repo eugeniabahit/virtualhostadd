@@ -1,11 +1,11 @@
 Package: virtualhostadd
-Version: 2.0.0
+Version: 2.1.0-alfa
 Architecture: all
 Maintainer: Eugenia Bahit <contact@eugeniabahit.co.uk>
 Priority: optional
 Section: admin
 Source: https://gitlab.com/eugeniabahit/virtualhostadd
-Depends: apache2, python3 (>=3.2), php (>=7)
+Depends: apache2, python3 (>=3.2), php (>=7), tree
 Recommends: python3-pip
 Suggests: bzr
 Description: A tool for managing virtual hosts on Apache.

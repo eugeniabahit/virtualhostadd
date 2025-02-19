@@ -1,4 +1,4 @@
-#!/usr/bin/env sh
+#!/usr/bin/env bash
 #===============================================================================
 #    VirtualHostAdd v2.0
 #    Adding a Virtual Host to the Apache HTTP Server including the file
@@ -17,6 +17,14 @@ PY_COMMAND=$(command -v python3 || command -v python)
 if [[ -z "PY_COMMAND" ]]; then
     echo "Python is not installed and is required to execute vhostadd tool"
     exit 1
+fi
+
+HEADERS_COMMAND=$(command apachectl -M | grep -i headers)
+
+if [[ -z "HEADERS_COMMAND" ]]; then
+    echo "Headers is not enabled and is required. Enabling Headers module..."
+    a2enmod headers
+    systemctl restart apache2
 fi
 
 $PY_COMMAND /sbin/vhostadd_tool $*

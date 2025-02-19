@@ -16,7 +16,7 @@ from settings import APACHE_PATH, APACHE_RESTART_COMMAND
 
 
 def _set_folder_tree(p, apptype):
-    extra = "public" if apptype is 'py' else ""
+    extra = "public" if apptype == 'py' else ""
     command = f"/bin/bash {_get_origen()}/tree_generator.sh {p} {extra}"
     system(command)
     _create_ini_file(p, apptype)
@@ -27,7 +27,7 @@ def _set_folder_tree(p, apptype):
 
 
 def _create_ini_file(p, apptype):
-    tmpl = 'controller.py' if apptype is 'py' else 'index.php'
+    tmpl = 'controller.py' if apptype == 'py' else 'index.php'
     origen = _get_origen()
     target = f"/srv/websites/{p}/application/"
     command = f"cp {origen}/templates/{tmpl} {target}"
