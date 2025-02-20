@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #===============================================================================
-#    VirtualHostAdd v2.0
+#    VirtualHostAdd v2
 #    Adding a Virtual Host to the Apache HTTP Server including the file
 #    directory structure.
 
@@ -11,6 +11,8 @@
 #    This is free software: you are free to change and redistribute it.
 #    There is NO WARRANTY, to the extent permitted by law.
 #===============================================================================
+source /sbin/vhostadd_tool/apache_modules_checker.sh
+
 
 PY_COMMAND=$(command -v python3 || command -v python)
 
@@ -19,12 +21,10 @@ if [[ -z "PY_COMMAND" ]]; then
     exit 1
 fi
 
-HEADERS_COMMAND=$(command apachectl -M | grep -i headers)
+check_headers
 
-if [[ -z "HEADERS_COMMAND" ]]; then
-    echo "Headers is not enabled and is required. Enabling Headers module..."
-    a2enmod headers
-    systemctl restart apache2
+if [[ "${@}" =~ " python " || "${@}" =~ " cgi " ]]; then
+    set_apache_modules_for_cgi
 fi
 
 $PY_COMMAND /sbin/vhostadd_tool $*

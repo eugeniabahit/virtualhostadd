@@ -10,6 +10,7 @@
     <Directory "/srv/websites/SERVERNAME/application">
         Options -Indexes +ExecCGI
         SetHandler cgi-script
-        DirectoryIndex /srv/websites/SERVERNAME/application/controller.py
+        RewriteEngine On
+        RewriteRule !(^(public)) /srv/websites/SERVERNAME/application/controller.py
     </Directory>
 </VirtualHost>

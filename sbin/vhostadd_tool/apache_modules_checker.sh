@@ -1,0 +1,99 @@
+#!/usr/bin/env bash
+#===============================================================================
+#    VirtualHostAdd v2
+#    Adding a Virtual Host to the Apache HTTP Server including the file
+#    directory structure.
+
+#    Developed by Eugenia Bahit <contact@eugeniabahit.co.uk>
+#
+#    Copyright © 2013-2025 Eugenia Bahit <contact@eugeniabahit.co.uk>
+#    License: GNU GPL version 3  <http://gnu.org/licenses/gpl.html>.
+#    This is free software: you are free to change and redistribute it.
+#    There is NO WARRANTY, to the extent permitted by law.
+#===============================================================================
+function check_headers() {
+    HEADERS_COMMAND=$(command apachectl -M | grep -i headers)
+
+    if [[ -z "$HEADERS_COMMAND" ]]; then
+        echo "Headers is not enabled and is required."
+        a2enmod headers
+        systemctl restart apache2
+    fi
+}
+
+
+function check_event() {
+    MPM_EVENT=$(command apachectl -M | grep -i event)
+
+    if [[ ! -z "$MPM_EVENT" ]]; then
+        echo "MPM Event is enabled and will be disabled."
+        a2dismod mpm_event
+        systemctl restart apache2
+    fi
+}
+
+
+function check_worker() {
+    MPM_WORKER=$(command apachectl -M | grep -i worker)
+
+    if [[ ! -z "$MPM_WORKER" ]]; then
+        echo "MPM Worker is enabled and will be disabled."
+        a2dismod mpm_worker
+        systemctl restart apache2
+    fi
+}
+
+
+function check_prefork() {
+    MPM_PREFORK=$(command apachectl -M | grep -i prefork)
+
+    if [[ -z "$MPM_PREFORK" ]]; then
+        echo "MPM Prefork is not enabled and is required."
+        a2enmod mpm_prefork
+        systemctl restart apache2
+    fi
+}
+
+
+function check_cgid() {
+    CGID=$(command apachectl -M | grep -i cgid)
+
+    if [[ ! -z "$CGID" ]]; then
+        echo "cgid module is enabled and will be disabled."
+        a2dismod cgid
+        systemctl restart apache2
+    fi
+}
+
+
+function check_cgi() {
+    CGI=$(command apachectl -M | grep -i cgi)
+
+    if [[ -z "$CGI" ]]; then
+        echo "CGI is not enabled and is required."
+        a2enmod cgi
+        systemctl restart apache2
+    fi
+}
+
+
+function check_rewrite() {
+    REWRITE=$(command apachectl -M | grep -i rewrite)
+
+    if [[ -z "$REWRITE" ]]; then
+        echo "Rewrite is not enabled and is required."
+        a2enmod rewrite
+        systemctl restart apache2
+    fi
+}
+
+
+function set_apache_modules_for_cgi() {
+    check_event
+    check_worker
+    check_cgid
+
+    check_prefork
+    check_cgi
+    check_rewrite
+}

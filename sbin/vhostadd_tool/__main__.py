@@ -1,5 +1,5 @@
 #===============================================================================
-#    VirtualHostAdd v2.0
+#    VirtualHostAdd v2
 #    Adding a Virtual Host to the Apache HTTP Server including the file
 #    directory structure.
 
@@ -61,4 +61,4 @@ argp.add_argument(
 args = argp.parse_args()
 
 apptype = 'py' if args.lang in ('python', 'cgi') else 'php'
-create_vhost(args.host, apptype)
+create_vhost(args.host, apptype)  # TODO Pass 'tls' as third parameter
