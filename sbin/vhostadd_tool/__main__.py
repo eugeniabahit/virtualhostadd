@@ -23,7 +23,7 @@ argp = ArgumentParser(
     epilog='(C) Copyright 2014-2025 Eugenia Bahit - GPL v3.0'
 )
 
-argp.add_argument('--version', '-v', action='version', version='%(prog)s 2.0.1-beta')
+argp.add_argument('--version', '-v', action='version', version='%(prog)s 2.3.0-beta')
 
 # ServerName argument
 argp.add_argument(
@@ -61,4 +61,4 @@ argp.add_argument(
 args = argp.parse_args()
 
 apptype = 'py' if args.lang in ('python', 'cgi') else 'php'
-create_vhost(args.host, apptype)  # TODO Pass 'tls' as third parameter
+create_vhost(args.host, apptype, args.tls)

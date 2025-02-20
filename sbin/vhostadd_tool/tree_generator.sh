@@ -23,15 +23,17 @@ function get_new_owner()  {
     echo $owner
 }
 
-main_folder="/srv/websites/$1"
-echo "Please note that the main folder should be enabled in the
-/etc/apache2/apache2.conf file"
-read -p "Main folder to host websites (Default: /srv/websites): " preferred_folder
+MAIN_FOLDER="/srv/websites/$1"
+echo "Please note that the main folder to host websites should be enabled in the
+/etc/apache2/apache2.conf file. If you want to keep the default value, leave
+this field blank."
+read -p "Main folder to host websites (default: /srv/websites): " preferred_folder
+# TODO add the main folder directory to the apache2.conf
 
 if [ "$preferred_folder" != "" ]; then
-    main_folder="$preferred_folder/$1"
+    MAIN_FOLDER="$preferred_folder/$1"
 fi
-echo "The directory $main_folder will be created."
+echo "The directory $MAIN_FOLDER will be created."
 read -p "Do you want to initialise a Bazaar repository on it? (y/n) " bazaar
 
 echo "Current directory owner is root."
@@ -42,14 +44,16 @@ if [[ "${change_owner,,}" == "y" ]]; then
     owner=$(get_new_owner)
 fi
 
-mkdir -p $main_folder/{application,logs,$2}
-chown -R $owner:$owner $main_folder
+mkdir -p $MAIN_FOLDER/{application,logs,$2}
+chown -R $owner:$owner $MAIN_FOLDER
 
 if [[ "${bazaar,,}" == "y" ]]; then
     if ! command -v bzr >/dev/null 2>&1; then
         echo "Bazaar (bzr) is not installed. Installing Bazaar..."
         apt install bzr -y
     fi
-    bzr init-repo "$main_folder/"
-    bzr init "$main_folder/application"
+    bzr init-repo "$MAIN_FOLDER/"
+    bzr init "$MAIN_FOLDER/application"
 fi
+
+export $MAIN_FOLDER

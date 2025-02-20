@@ -12,11 +12,28 @@
 #    There is NO WARRANTY, to the extent permitted by law.
 #===============================================================================
 function check_headers() {
-    HEADERS_COMMAND=$(command apachectl -M | grep -i headers)
+    HEADERS=$(command apachectl -M | grep -i headers)
 
-    if [[ -z "$HEADERS_COMMAND" ]]; then
+    if [[ -z "$HEADERS" ]]; then
         echo "Headers is not enabled and is required."
         a2enmod headers
+        systemctl restart apache2
+    fi
+}
+
+
+function check_php_module() {
+    PHP_PACKAGE=$(command dpkg -l | grep "^ii  php")
+    PHP_MOD=$(command apachectl -M | grep -i php)
+
+    if [[ -z "$PHP_PACKAGE" ]]; then
+        echo "PHP is not installed and is required. Installing PHP..."
+        apt install php
+    fi
+
+    if [[ -z "$PHP_MOD" ]]; then
+        echo "PHP is not enabled and is required."
+        a2enmod php*
         systemctl restart apache2
     fi
 }

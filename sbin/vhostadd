@@ -14,17 +14,25 @@
 source /sbin/vhostadd_tool/apache_modules_checker.sh
 
 
+# Verify if Python is installed
 PY_COMMAND=$(command -v python3 || command -v python)
-
 if [[ -z "PY_COMMAND" ]]; then
     echo "Python is not installed and is required to execute vhostadd tool"
     exit 1
 fi
 
+# Verify if Apache headers module is enabled
 check_headers
 
+# Verify and configure CGI requirements when language is Python or CGI
 if [[ "${@}" =~ " python " || "${@}" =~ " cgi " ]]; then
     set_apache_modules_for_cgi
 fi
 
+# Verify if PHP is installed and enabled when language is PHP
+if [[ "${@}" =~ " php " ]]; then
+    check_php_module
+fi
+
+# Execute the command to create a virtual host
 $PY_COMMAND /sbin/vhostadd_tool $*
