@@ -101,6 +101,20 @@ vhostadd -s subdomain.mynewhost.com -l php -tls
 ```
 
 
+# **Getting Help**
+
+To access the built-in help documentation, run:
+```bash
+vhostadd --help
+```
+
+To read the manual page for VirtualHostAdd, use:
+```bash
+man vhostadd
+```
+
+
+
 # **Uninstallation**
 
 To remove VirtualHostAdd from your system, run:
