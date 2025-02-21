@@ -11,6 +11,9 @@
 #    This is free software: you are free to change and redistribute it.
 #    There is NO WARRANTY, to the extent permitted by law.
 #===============================================================================
+
+# Check whether the headers module is enabled on the Apache HTTP Server.
+# If the module is not enabled, enable it using a2enmod.
 function check_headers() {
     HEADERS=$(command apachectl -M | grep -i headers)
 
@@ -22,6 +25,10 @@ function check_headers() {
 }
 
 
+# Check whether the PHP module is already installed and enabled on the
+# Apache HTTP Server.
+# If PHP is not installed, install it using apt.
+# If PHP is not enabled, enable it using a2enmod
 function check_php_module() {
     PHP_PACKAGE=$(command dpkg -l | grep "^ii  php")
     PHP_MOD=$(command apachectl -M | grep -i php)
@@ -39,6 +46,8 @@ function check_php_module() {
 }
 
 
+# Check whether MPM Event is enabled on the Apache HTTP Server.
+# If the module is enabled, disable it using a2dismod.
 function check_event() {
     MPM_EVENT=$(command apachectl -M | grep -i event)
 
@@ -50,6 +59,8 @@ function check_event() {
 }
 
 
+# Check whether MPM Worker is enabled on the Apache HTTP Server.
+# If the module is enabled, disable it using a2dismod.
 function check_worker() {
     MPM_WORKER=$(command apachectl -M | grep -i worker)
 
@@ -61,6 +72,8 @@ function check_worker() {
 }
 
 
+# Check whether MPM Prefork is enabled on the Apache HTTP Server.
+# If the module is not enabled, enable it using a2enmod.
 function check_prefork() {
     MPM_PREFORK=$(command apachectl -M | grep -i prefork)
 
@@ -72,6 +85,8 @@ function check_prefork() {
 }
 
 
+# Check whether the cgid module is enabled on the Apache HTTP Server.
+# If the module is enabled, disable it using a2dismod.
 function check_cgid() {
     CGID=$(command apachectl -M | grep -i cgid)
 
@@ -83,6 +98,8 @@ function check_cgid() {
 }
 
 
+# Check whether the cgi module is enabled on the Apache HTTP Server.
+# If the module is not enabled, enable it using a2enmod.
 function check_cgi() {
     CGI=$(command apachectl -M | grep -i cgi)
 
@@ -94,6 +111,8 @@ function check_cgi() {
 }
 
 
+# Check whether the rewrite module is enabled on the Apache HTTP Server.
+# If the module is not enabled, enable it using a2enmod.
 function check_rewrite() {
     REWRITE=$(command apachectl -M | grep -i rewrite)
 
@@ -105,6 +124,8 @@ function check_rewrite() {
 }
 
 
+# Enable and disable the required Apache modules as needed to configure a new
+# virtual host.
 function set_apache_modules_for_cgi() {
     check_event
     check_worker
