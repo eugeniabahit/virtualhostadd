@@ -52,7 +52,9 @@ def _set_folder_tree(path, apptype):
     directories and files.
 
     Keyword arguments:
-        path -- (string) the directory name for the new host.
+
+        path    -- (string) the directory name for the new host.
+
         apptype -- (string) either 'py' or 'php'.
                    Use 'py' if you want to create a CGI application in Python.
                    Use 'php' for a traditional web application in PHP.
@@ -81,7 +83,9 @@ def _create_ini_file(path, apptype):
     file. If the language has been set to ‘php’ create an index.php file.
 
     Keyword arguments:
-        path -- (string) the directory name for the new host.
+
+        path    -- (string) the directory name for the new host.
+
         apptype -- (string) either 'py' or 'php'.
                    Use 'py' if you want to create a CGI application in Python.
                    Use 'php' for a traditional web application in PHP.
@@ -104,7 +108,9 @@ def _render_vhost(host, apptype='py'):
     the handler.
 
     Keyword arguments:
-        host -- (string) the new hostname.
+
+        host    -- (string) the new hostname.
+
         apptype -- (string) either 'py' or 'php'.
                    Use 'py' if you want to create a CGI application in Python.
                    Use 'php' for a traditional web application in PHP.
@@ -134,19 +140,47 @@ def _get_origin():
 
 
 def _install_tls(host):
-    """
+    """Install a TLS certificate signed by Let's Encrypt.
+
+    Install a TLS certificate on the given host by calling VirtualHostAdd’s TLS
+    installer.
+
+    Keyword arguments:
+        host -- (string) the hostname where the certificate must be installed.
+
+    Returns:
+        None
     """
     command = f"/bin/bash {_get_origin()}/tls_installer.sh {host}"
     system(command)
 
 
-def create_vhost(p, apptype='py', tls=False):
-    """
-    """
-    _set_folder_tree(p, apptype)
-    content = _render_vhost(p, apptype)
+def create_vhost(host, apptype='py', tls=False):
+    """Create and configure a new virtual host.
 
-    vhost_file = f"{p}.conf"
+    Set up a new virtual host for the specific apptype and create the directory
+    structure, installing a TLS certificate signed by Let’s Encrypt when the tls
+    parameter is True.
+
+    Keyword arguments:
+
+        host    -- (string) the new hostname.
+
+        apptype -- (string) either 'py' or 'php'.
+                   Use 'py' if you want to create a CGI application in Python.
+                   Use 'php' for a traditional web application in PHP.
+                   Default: 'py'
+
+        tls    -- (bool) Use True to install a TLS certificate in 'host'.
+                  Default: False.
+
+    Returns:
+        None
+    """
+    _set_folder_tree(host, apptype)
+    content = _render_vhost(host, apptype)
+
+    vhost_file = f"{host}.conf"
     vhost_file = f"{APACHE_PATH}/{vhost_file}"
     with open(vhost_file, 'w') as newvhost:
         newvhost.write(content)
@@ -155,4 +189,4 @@ def create_vhost(p, apptype='py', tls=False):
     command = f"a2ensite {vhost_file}; {APACHE_RESTART_COMMAND}"
     system(command)
 
-    if tls: _install_tls(p)
+    if tls: _install_tls(host)
