@@ -68,7 +68,7 @@ sudo ./vhostadd
 ## **Syntax**
 
 ```bash
-vhostadd -s <server_name>[ -l php|py|cgi][ -tls]
+vhostadd [{-h,--help}] [{-h,--version}] -s HOST [-l {php,python,cgi}] [-tls]
 ```
 
 ### **Options:**
