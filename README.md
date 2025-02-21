@@ -27,6 +27,8 @@
 
 🔹 **Flexible CGI configuration**, making it easy to replace Python with any other scripting language.
 
+🔹 **Optionally converts the root directory into a Bazaar repository** to facilitate simplified deployment.
+
 
 
 # **Installation**
