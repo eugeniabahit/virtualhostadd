@@ -62,6 +62,11 @@ cd Debian\ sources/sbin
 sudo ./vhostadd
 ```
 
+To **build a Debian package** execute `build.sh`:
+```bash
+./build.sh
+```
+
 
 # **Usage**
 
