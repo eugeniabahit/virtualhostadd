@@ -124,7 +124,7 @@ VirtualHostAdd is licensed under the **GNU General Public License v3.0 or later*
 
 - 👩‍💻 **Developed by:** Eugenia Bahit
 - 📧 **Contact:** [contact@eugeniabahit.co.uk](mailto\:contact@eugeniabahit.co.uk)
-- 🌐 **Web:** [https://www.eugeniabahit.co.uk/](www.eugeniabahit.co.uk/)
+- 🌐 **Web:** [www.eugeniabahit.co.uk](https://www.eugeniabahit.co.uk/)
 - 📌 **GitLab Repository:** [https://gitlab.com/eugeniabahit/virtualhostadd](https://gitlab.com/eugeniabahit/virtualhostadd)
 
 
