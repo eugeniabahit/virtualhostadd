@@ -136,7 +136,7 @@ def _get_origin():
 def _install_tls(host):
     """
     """
-    command = f"/bin/bash {_get_origin()}/tls_install.sh {host}"
+    command = f"/bin/bash {_get_origin()}/tls_installer.sh {host}"
     system(command)
 
 
