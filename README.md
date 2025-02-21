@@ -11,7 +11,7 @@
 
 
 
----
+
 
 # **Features**
 
@@ -28,8 +28,6 @@
 🔹 **Flexible CGI configuration**, making it easy to replace Python with any other scripting language.
 
 
-
----
 
 # **Installation**
 
@@ -61,8 +59,6 @@ git clone git@gitlab.com:eugeniabahit/virtualhostadd.git
 cd Debian\ sources/sbin
 sudo ./vhostadd
 ```
-
----
 
 
 # **Usage**
@@ -102,8 +98,6 @@ vhostadd -s mynewhost.com -l cgi -tls
 vhostadd -s subdomain.mynewhost.com -l php -tls
 ```
 
----
-
 
 # **Uninstallation**
 
@@ -119,20 +113,18 @@ If you installed VirtualHostAdd manually via `dpkg`, remove it with:
 sudo dpkg --remove vhostadd
 ```
 
----
 
 # **Licence**
 
 VirtualHostAdd is licensed under the **GNU General Public License v3.0 or later**. See the [`LICENSE`](./LICENSE) file for details.
 
----
+
 
 # **Author**
 
 👩‍💻 **Developed by:** Eugenia Bahit
-
 📧 **Contact:** [contact@eugeniabahit.co.uk](mailto\:contact@eugeniabahit.co.uk)
-
+🌐 **Web:** [https://www.eugeniabahit.co.uk/](https://www.eugeniabahit.co.uk/)
 📌 **GitLab Repository:** [https://gitlab.com/eugeniabahit/virtualhostadd](https://gitlab.com/eugeniabahit/virtualhostadd)
 
 ---
