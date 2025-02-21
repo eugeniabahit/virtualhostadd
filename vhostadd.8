@@ -1,6 +1,6 @@
-.TH VHOSTADD "8" "February 2025" "vhostadd 2.0" "User Commands"
+.TH VHOSTADD "8" "February 2025" "vhostadd 2.2" "User Commands"
 .SH NAME
-vhostadd \- manual page for vhostadd 2.0
+vhostadd \- manual page for vhostadd 2.2
 .SH DESCRIPTION
 usage: vhostadd [\-h] [\-v] \fB\-s\fR HOST [\-l php|python|cgi] [-tls]
 .PP
@@ -16,30 +16,18 @@ Show program's version number and exit
 \fB\-s\fR HOST, \fB\-\-server\-name\fR HOST
 Hostname (e.g. example.org)
 .TP
-\fB\-l\fR php|python, \fB\-\-language\fR php|python
+\fB\-l\fR php|python|cgi, \fB\-\-language\fR php|python|cgi
 Apache module to be used to process the web application.
 .PP
 .br
 .RS
-php     uses mod_php and creates an index.php file
+php     indicates that vhostadd should configure Apache for mod_php and create an index.php file.
 .br
-python  uses cgi module and creates a controller.py file
+python  indicates that vhostadd should configure Apache to use the cgi module and create a controller.py file.
 .br
-cgi     uses cgi module and creates a controller.py file
+cgi     indicates that vhostadd should configure Apache to use the cgi module and create a controller.py file.
 .RE
 .PP
-.SH "SEE ALSO"
-The full documentation for
-.B vhostadd
-is maintained as a Texinfo manual.  If the
-.B info
-and
-.B vhostadd
-programs are properly installed at your site, the command
-.IP
-.B info vhostadd
-.PP
-should give you access to the complete manual.
 .SH AUTHOR
 Eugenia Bahit <contact@eugeniabahit.co.uk>
 .br
