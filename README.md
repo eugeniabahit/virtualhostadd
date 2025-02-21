@@ -22,4 +22,21 @@
 - 🔹 **Supports both PHP and CGI-based applications,** ensuring seamless integration and execution for web applications.
 - 🔹 **Flexible CGI configuration**, making it easy to replace Python with any other scripting language.
 
+
+---
+
+# **Usage**
+
+## **Syntax**
+
+```bash
+vhostadd -s <server_name>[ -l php|py|cgi][ -tls]
+```
+
+### **Options:**
+- `-s` (mandatory) → Specifies the hostname of the virtual host.
+- `-l` (optional) → Defines the language to create a language-based virtual host.
+  - Accepts `php`, `py`, or `cgi` (where `python` and `cgi` are synonyms).
+- `-tls` (optional) → If present, adds a Let’s Encrypt certificate for the virtual host.
+
 ---
