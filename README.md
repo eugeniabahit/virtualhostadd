@@ -103,3 +103,36 @@ vhostadd -s subdomain.mynewhost.com -l php -tls
 ```
 
 ---
+
+
+# **Uninstallation**
+
+To remove VirtualHostAdd from your system, run:
+
+```bash
+sudo apt remove vhostadd
+```
+
+If you installed VirtualHostAdd manually via `dpkg`, remove it with:
+
+```bash
+sudo dpkg --remove vhostadd
+```
+
+---
+
+# **Licence**
+
+VirtualHostAdd is licensed under the **GNU General Public License v3.0 or later**. See the [`LICENSE`](./LICENSE) file for details.
+
+---
+
+# **Author**
+
+👩‍💻 **Developed by:** Eugenia Bahit
+
+📧 **Contact:** [contact@eugeniabahit.co.uk](mailto\:contact@eugeniabahit.co.uk)
+
+📌 **GitLab Repository:** [https://gitlab.com/eugeniabahit/virtualhostadd](https://gitlab.com/eugeniabahit/virtualhostadd)
+
+---
