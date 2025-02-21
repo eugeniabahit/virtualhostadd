@@ -31,6 +31,40 @@
 
 ---
 
+# **Installation**
+
+## **Installation from the Debian package**
+
+```bash
+# Download the latest Debian package
+wget https://bit.ly/vhostadd
+
+# Install the vhostadd command-line tool
+sudo apt install ./vhostadd_<version_number>_all.deb
+```
+
+## **Manual Installation**
+
+**Requirements:**
+- `apache2, python3 (>=3.2), php (>=7), tree, python3-pip`
+
+**Optional:**
+- `bzr`
+
+**Clone the GitLab repository with SSH:**
+```bash
+git clone git@gitlab.com:eugeniabahit/virtualhostadd.git
+```
+
+**Usage:**
+```bash
+cd Debian\ sources/sbin
+sudo ./vhostadd
+```
+
+---
+
+
 # **Usage**
 
 ## **Syntax**
