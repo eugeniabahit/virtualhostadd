@@ -16,11 +16,17 @@
 # **Features**
 
 🔹 **Automatically generates the necessary Apache configuration files** based on the selected application type.
+
 🔹 **Creates a structured and organised web directory** with a standardised setup.
+
 🔹 **Ensures proper permissions** for web directories and files, avoiding common access issues.
+
 🔹 **Simplifies SSL/TLS setup** by allowing easy certificate integration with Let’s Encrypt.
+
 🔹 **Supports both PHP and CGI-based applications,** ensuring seamless integration and execution for web applications.
+
 🔹 **Flexible CGI configuration**, making it easy to replace Python with any other scripting language.
+
 
 
 ---
