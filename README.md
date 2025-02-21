@@ -35,8 +35,31 @@ vhostadd -s <server_name>[ -l php|py|cgi][ -tls]
 
 ### **Options:**
 - `-s` (mandatory) → Specifies the hostname of the virtual host.
-- `-l` (optional) → Defines the language to create a language-based virtual host.
-  - Accepts `php`, `py`, or `cgi` (where `python` and `cgi` are synonyms).
+- `-l` (optional) → Defines the language to create a language-based virtual host. Default: `python`.
+    - Accepts `php`, `py`, or `cgi` (where `python` and `cgi` are synonyms).
 - `-tls` (optional) → If present, adds a Let’s Encrypt certificate for the virtual host.
+
+### **Examples**
+
+#### Adding a new CGI-based virtual host:
+```bash
+vhostadd -s mynewhost.com
+vhostadd -s subdomain.mynewhost.com
+vhostadd -s mynewhost.com -l python
+vhostadd -s mynewhost.com -l cgi
+```
+
+#### Adding a new PHP-based virtual host:
+```bash
+vhostadd -s mynewhost.com -l php
+vhostadd -s subdomain.mynewhost.com -l php
+```
+
+#### Adding a new Let’s Encrypt signed virtual host:
+```bash
+vhostadd -s mynewhost.com -tls
+vhostadd -s mynewhost.com -l cgi -tls
+vhostadd -s subdomain.mynewhost.com -l php -tls
+```
 
 ---
