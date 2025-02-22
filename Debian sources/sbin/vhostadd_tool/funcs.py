@@ -13,10 +13,8 @@
 from os import environ, system
 from subprocess import Popen, PIPE
 
+
 from settings import APACHE_PATH, APACHE_RESTART_COMMAND
-
-MAIN_FOLDER = environ['MAIN_FOLDER']
-
 
 def _set_permissions(path):
     """Set file and folder permissions.
@@ -34,10 +32,10 @@ def _set_permissions(path):
     Returns:
         None
     """
-    path = f"{MAIN_FOLDER}/{path}/"
-    system(f"find {path} -type d -exec chmod 755 {} +")
-    system(f"find {path} -type f -name \"controller.py\" -exec chmod 755 {} +")
-    system(f"find {path} -type f -name \"index.php\" -exec chmod 644 {} +")
+    path = f"{environ['MAIN_FOLDER']}/{path}/"
+    system(f"find {path} -type d -exec chmod 755 {{}} +")
+    system(f"find {path} -type f -name \"controller.py\" -exec chmod 755 {{}} +")
+    system(f"find {path} -type f -name \"index.php\" -exec chmod 644 {{}} +")
 
 
 def _set_folder_tree(path, apptype):
@@ -66,13 +64,15 @@ def _set_folder_tree(path, apptype):
 
     command = f"/bin/bash {_get_origin()}/tree_generator.sh {path} {extra}"
     system(command)
+    with open("/tmp/main_folder", "r") as pointer:
+        environ['MAIN_FOLDER'] = pointer.readline().replace('\n', '')
 
     _create_ini_file(path, apptype)
     _set_permissions(path)
 
     print("·" * 60)
     print("File directory structure:")
-    system(f"tree {MAIN_FOLDER}/{path}/")
+    system(f"tree {environ['MAIN_FOLDER']}/{path}/")
     print("·" * 60)
 
 
@@ -95,7 +95,7 @@ def _create_ini_file(path, apptype):
     """
     tmpl = 'controller.py' if apptype == 'py' else 'index.php'
     origin = _get_origin()
-    target = f"{MAIN_FOLDER}/{path}/application/"
+    target = f"{environ['MAIN_FOLDER']}/{path}/application/"
     command = f"cp {origin}/templates/{tmpl} {target}"
     system(command)
 
@@ -122,7 +122,8 @@ def _render_vhost(host, apptype='py'):
     folder = f"{origin}/templates"
     vhost_file = f"{folder}/vhost_{apptype}"
     with open(vhost_file, 'r') as base:
-        return base.read().replace('SERVERNAME', host)
+        return base.read().replace('SERVERNAME', host).replace('MAIN_FOLDER',
+            environ['MAIN_FOLDER'])
 
 
 def _get_origin():
@@ -181,12 +182,12 @@ def create_vhost(host, apptype='py', tls=False):
     content = _render_vhost(host, apptype)
 
     vhost_file = f"{host}.conf"
-    vhost_file = f"{APACHE_PATH}/{vhost_file}"
-    with open(vhost_file, 'w') as newvhost:
+    vhost_file_path = f"{APACHE_PATH}/{vhost_file}"
+    with open(vhost_file_path, 'w') as newvhost:
         newvhost.write(content)
 
     print("Enabling the new VirtualHost:")
-    command = f"a2ensite {vhost_file}; {APACHE_RESTART_COMMAND}"
+    command = f"a2ensite {vhost_file} && {APACHE_RESTART_COMMAND}"
     system(command)
 
     if tls: _install_tls(host)

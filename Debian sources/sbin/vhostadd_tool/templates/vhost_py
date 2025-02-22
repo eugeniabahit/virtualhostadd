@@ -3,14 +3,14 @@
     ServerName SERVERNAME
     ServerAlias www.SERVERNAME
 
-    DocumentRoot /srv/websites/SERVERNAME/application
-    ErrorLog /srv/websites/SERVERNAME/logs/errors.log
-    CustomLog /srv/websites/SERVERNAME/logs/access.log combined
+    DocumentRoot MAIN_FOLDER/SERVERNAME/application
+    ErrorLog MAIN_FOLDER/SERVERNAME/logs/errors.log
+    CustomLog MAIN_FOLDER/SERVERNAME/logs/access.log combined
 
-    <Directory "/srv/websites/SERVERNAME/application">
+    <Directory "MAIN_FOLDER/SERVERNAME/application">
         Options -Indexes +ExecCGI
         SetHandler cgi-script
         RewriteEngine On
-        RewriteRule !(^(public)) /srv/websites/SERVERNAME/application/controller.py
+        RewriteRule !(^(public)) MAIN_FOLDER/SERVERNAME/application/controller.py
     </Directory>
 </VirtualHost>
