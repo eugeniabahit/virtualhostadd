@@ -40,6 +40,9 @@ function check_php_module() {
 
     if [[ -z "$PHP_MOD" ]]; then
         echo "PHP is not enabled and is required."
+        check_worker
+        check_event
+        check_prefork
         a2enmod php*
         systemctl restart apache2
     fi

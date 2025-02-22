@@ -16,21 +16,28 @@ source /sbin/vhostadd_tool/apache_modules_checker.sh
 
 # Verify if Python is installed
 PY_COMMAND=$(command -v python3 || command -v python)
-if [[ -z "PY_COMMAND" ]]; then
-    echo "Python is not installed and is required to execute vhostadd tool"
-    exit 1
+if [[ -z "$PY_COMMAND" ]]; then
+    echo "Python is not installed and is required. Installing python3..."
+    apt update
+    apt install python3
 fi
 
-# Verify if Apache headers module is enabled
+# Check if ServerName is defined in the apache2.conf file
+SN_COMMAND=$(command grep -e "^ServerName " /etc/apache2/apache2.conf)
+if [[ -z "$SN_COMMAND" ]]; then
+    echo "ServerName localhost" >> /etc/apache2/apache2.conf
+fi
+
+# Check if Apache headers module is enabled
 check_headers
 
-# Verify and configure CGI requirements when language is Python or CGI
-if [[ "${@}" =~ " python " || "${@}" =~ " cgi " ]]; then
+# Check and configure CGI requirements when language is Python or CGI
+if [[ "${@}" =~ "-l python" || "${@}" =~ "-l cgi" ]]; then
     set_apache_modules_for_cgi
 fi
 
-# Verify if PHP is installed and enabled when language is PHP
-if [[ "${@}" =~ " php " ]]; then
+# Check if PHP is installed and enabled when language is PHP
+if [[ "${@}" =~ "-l php" ]]; then
     check_php_module
 fi
 
