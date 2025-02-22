@@ -37,10 +37,10 @@
 
 ```bash
 # Download the latest Debian package
-wget https://bit.ly/vhostadd
+wget https://gitlab.com/eugeniabahit/virtualhostadd/-/raw/v2.2-beta/vhostadd_2.2~beta1_all.deb
 
 # Install the vhostadd command-line tool
-sudo apt install ./vhostadd_<version_number>_all.deb
+sudo apt install ./vhostadd_2.2~beta1_all.deb
 ```
 
 ## **Manual Installation**
