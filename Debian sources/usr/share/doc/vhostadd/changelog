@@ -1,0 +1,7 @@
+virtualhostadd (2.2~beta2) bookworm; urgency=medium
+
+  * Added HTTP/2 support for improved performance and multiplexing.
+  * Replaced mod_php with PHP FastCGI to improve compatibility with MPM Event.
+  * Replaced MPM Prefork with MPM Event to support HTTP/2.
+
+ -- Eugenia Bahit <contact@eugeniabahit.co.uk> Thu, 27 Feb 2025 18:55:00 +0000
