@@ -38,28 +38,25 @@ function check_php_module() {
 
     PHP_MOD=$(command apachectl -M | grep -i php)
     if [[ ! -z "$PHP_MOD" ]]; then
-        PHP_VERSION=$(command php -v | head -c7 | tail -c3)
-        echo "mod_php is enabled and is not required."
         a2dismod php$PHP_VERSION
     fi
 
     check_worker
     check_prefork
     check_event
-    check_fcgi $PHP_VERSION
+    check_fcgi
 }
 
 
 # Check whether FastCGI is disabled on the Apache HTTP Server.
 # If FastCGI modules are disabled, enable them using a2enmod
 function check_fcgi() {
-    PHP_VERSION=$1
     PHP_FPM=$(command apachectl -M | grep -i fcgid)
     if [[ -z "$PHP_FPM" ]]; then
         apt install php-fpm
         apt install libapache2-mod-fcgid
         a2enmod fcgid
-        a2enconf php$PHP_VERSION-fpm
+        a2enconf php*-fpm
     fi
 
     check_proxy_fcgi
