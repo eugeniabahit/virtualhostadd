@@ -55,7 +55,7 @@ function check_php_module() {
 function check_fcgi() {
     PHP_VERSION=$1
     PHP_FPM=$(command apachectl -M | grep -i fcgid)
-    if [[ ! -z "$PHP_FPM" ]]; then
+    if [[ -z "$PHP_FPM" ]]; then
         apt install php-fpm  # fcgid
         apt install libapache2-mod-fcgi
         a2enconf php$PHP_VERSION-fpm
@@ -70,7 +70,7 @@ function check_fcgi() {
 # If the module is disabled, enable it using a2enmod
 function check_proxy_fcgi() {
     PROXY=$(command apachectl -M | grep -i proxy_fcgi)
-    if [[ ! -z "$PROXY" ]]; then
+    if [[ -z "$PROXY" ]]; then
         a2enmod proxy_fcgi
     fi
 }
