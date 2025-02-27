@@ -142,26 +142,13 @@ function check_prefork() {
 
 
 # Check whether the cgid module is enabled on the Apache HTTP Server.
-# If the module is enabled, disable it using a2dismod.
-function check_cgid() {
-    CGID=$(command apachectl -M | grep -i cgid)
-
-    if [[ ! -z "$CGID" ]]; then
-        echo "cgid module is enabled and will be disabled."
-        a2dismod cgid
-        systemctl restart apache2
-    fi
-}
-
-
-# Check whether the cgi module is enabled on the Apache HTTP Server.
 # If the module is not enabled, enable it using a2enmod.
 function check_cgi() {
-    CGI=$(command apachectl -M | grep -i cgi)
+    CGID=$(command apachectl -M | grep -i cgid)
 
-    if [[ -z "$CGI" ]]; then
-        echo "CGI is not enabled and is required."
-        a2enmod cgi
+    if [[ -z "$CGID" ]]; then
+        echo "cgid is not enabled and is required."
+        a2enmod cgid
         systemctl restart apache2
     fi
 }
@@ -185,9 +172,8 @@ function check_rewrite() {
 function set_apache_modules_for_cgi() {
     check_prefork
     check_worker
-    check_cgid
 
     check_event
-    check_cgi
+    check_cgid
     check_rewrite
 }
