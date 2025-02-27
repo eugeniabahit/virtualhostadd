@@ -2,10 +2,10 @@
 .SH NAME
 vhostadd \- manual page for vhostadd 2.2
 .SH DESCRIPTION
-usage: vhostadd [\-h] [\-v] \fB\-s\fR HOST [\-l php|python|cgi] [-tls]
+usage: vhostadd [\-h] [\-v] \fB\-s\fR HOST [\-l php|python|cgi] [-tls] [--h2=false|true]
 .PP
 Add a new virtual host to the Apache HTTP server and create a file directory structure based on the chosen language.
-.SS "optional arguments:"
+.SS "Options:"
 .TP
 \fB\-h\fR, \fB\-\-help\fR
 Show this help message and exit
@@ -17,16 +17,22 @@ Show program's version number and exit
 Hostname (e.g. example.org)
 .TP
 \fB\-l\fR php|python|cgi, \fB\-\-language\fR php|python|cgi
-Apache module to be used to process the web application.
+Specify the programming language for the web application that will be hosted under the provided hostname. Default: \fBphp\fR.
 .PP
 .br
 .RS
-php     indicates that vhostadd should configure Apache for mod_php and create an index.php file.
+php     indicates that vhostadd should configure Apache for PHP FastCGI and create an index.php file.
 .br
 python  indicates that vhostadd should configure Apache to use the cgi module and create a controller.py file.
 .br
 cgi     indicates that vhostadd should configure Apache to use the cgi module and create a controller.py file.
 .RE
+.TP
+\fB\-tls\fR
+If present, adds a Let’s Encrypt certificate for the virtual host.
+.TP
+\fB\-\-h2\fR true|false
+Enable (\fB--h2=true\fR) or disable (\fB--h2=false\fR) HTTP/2 compatibility. Default: \fBtrue\fR.
 .PP
 .SH AUTHOR
 Eugenia Bahit <contact@eugeniabahit.co.uk>

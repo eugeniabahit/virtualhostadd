@@ -23,8 +23,8 @@ if [[ -z "$PY_COMMAND" ]]; then
 fi
 
 # Check if ServerName is defined in the apache2.conf file
-SN_COMMAND=$(command grep -e "^ServerName " /etc/apache2/apache2.conf)
-if [[ -z "$SN_COMMAND" ]]; then
+SERVER_NAME=$(command grep -e "^ServerName " /etc/apache2/apache2.conf)
+if [[ -z "$SERVER_NAME" ]]; then
     echo "ServerName localhost" >> /etc/apache2/apache2.conf
 fi
 
@@ -39,6 +39,11 @@ fi
 # Check if PHP is installed and enabled when language is PHP
 if [[ "${@}" =~ "-l php" ]]; then
     check_php_module
+fi
+
+# Check whether HTTP/2 is enabled when --h2=true
+if [[ "${@}" =~ "--h2=true" ]]; then
+    check_http2
 fi
 
 # Execute the command to create a virtual host

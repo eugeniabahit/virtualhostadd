@@ -31,32 +31,85 @@ function check_headers() {
 # If PHP is not enabled, enable it using a2enmod
 function check_php_module() {
     PHP_PACKAGE=$(command dpkg -l | grep "^ii  php")
-    PHP_MOD=$(command apachectl -M | grep -i php)
-
     if [[ -z "$PHP_PACKAGE" ]]; then
         echo "PHP is not installed and is required. Installing PHP..."
         apt install php
     fi
 
-    if [[ -z "$PHP_MOD" ]]; then
-        echo "PHP is not enabled and is required."
-        check_worker
-        check_event
-        check_prefork
-        a2enmod php*
+    PHP_MOD=$(command apachectl -M | grep -i php)
+    if [[ ! -z "$PHP_MOD" ]]; then
+        a2dismod php$PHP_VERSION
+    fi
+
+    check_worker
+    check_prefork
+    check_event
+    check_fcgi
+}
+
+
+# Check whether FastCGI is disabled on the Apache HTTP Server.
+# If FastCGI modules are disabled, enable them using a2enmod
+function check_fcgi() {
+    PHP_FPM=$(command apachectl -M | grep -i fcgid)
+    if [[ -z "$PHP_FPM" ]]; then
+        apt install php-fpm
+        apt install libapache2-mod-fcgid
+        a2enmod fcgid
+        a2enconf php*-fpm
+    fi
+
+    check_proxy_fcgi
+    systemctl restart apache2
+}
+
+
+# Check whether FastCGI proxy is disabled on the Apache HTTP Server.
+# If the module is disabled, enable it using a2enmod
+function check_proxy_fcgi() {
+    PROXY=$(command apachectl -M | grep -i proxy_fcgi)
+    if [[ -z "$PROXY" ]]; then
+        a2enmod proxy_fcgi
+    fi
+}
+
+
+# Check whether HTTP2 is disabled on the Apache HTTP Server.
+# If the module is disabled, enable it using a2enmod
+function check_http2() {
+    HTTP2=$(command apachectl -M | grep -i http2)
+
+    if [[ -z "$HTTP2" ]]; then
+        echo "HTTP/2 is not enabled and is required."
+        a2enmod http2
+        systemctl restart apache2
+    fi
+
+    check_protocols
+}
+
+
+# Check whether the Protocols directive is in apache2.conf
+# If the directive is not present, add it at the end of the file
+function check_protocols() {
+    H2=$(command grep -e "^Protocols h2 h2c http\/1.1" /etc/apache2/apache2.conf)
+
+    if [[ ! -z "$H2" ]]; then
+        sed -i '/^Protocols/d' /etc/apache2/apache2.conf
+        echo "Protocols h2 h2c http/1.1" >> /etc/apache2/apache2.conf
         systemctl restart apache2
     fi
 }
 
 
-# Check whether MPM Event is enabled on the Apache HTTP Server.
-# If the module is enabled, disable it using a2dismod.
+# Check whether MPM Event is disabled on the Apache HTTP Server.
+# If the module is disabled, enable it using a2enmod
 function check_event() {
     MPM_EVENT=$(command apachectl -M | grep -i event)
 
-    if [[ ! -z "$MPM_EVENT" ]]; then
-        echo "MPM Event is enabled and will be disabled."
-        a2dismod mpm_event
+    if [[ -z "$MPM_EVENT" ]]; then
+        echo "MPM Event is not enabled and is required."
+        a2enmod mpm_event
         systemctl restart apache2
     fi
 }
@@ -75,40 +128,27 @@ function check_worker() {
 }
 
 
-# Check whether MPM Prefork is enabled on the Apache HTTP Server.
-# If the module is not enabled, enable it using a2enmod.
+# Check whether MPM Prefork is disabled on the Apache HTTP Server.
+# If the module is enabled, disabled it using a2dismod
 function check_prefork() {
     MPM_PREFORK=$(command apachectl -M | grep -i prefork)
 
-    if [[ -z "$MPM_PREFORK" ]]; then
-        echo "MPM Prefork is not enabled and is required."
-        a2enmod mpm_prefork
+    if [[ ! -z "$MPM_PREFORK" ]]; then
+        echo "MPM Prefork is enabled and will be disabled."
+        a2dismod mpm_prefork
         systemctl restart apache2
     fi
 }
 
 
 # Check whether the cgid module is enabled on the Apache HTTP Server.
-# If the module is enabled, disable it using a2dismod.
+# If the module is not enabled, enable it using a2enmod.
 function check_cgid() {
     CGID=$(command apachectl -M | grep -i cgid)
 
-    if [[ ! -z "$CGID" ]]; then
-        echo "cgid module is enabled and will be disabled."
-        a2dismod cgid
-        systemctl restart apache2
-    fi
-}
-
-
-# Check whether the cgi module is enabled on the Apache HTTP Server.
-# If the module is not enabled, enable it using a2enmod.
-function check_cgi() {
-    CGI=$(command apachectl -M | grep -i cgi)
-
-    if [[ -z "$CGI" ]]; then
-        echo "CGI is not enabled and is required."
-        a2enmod cgi
+    if [[ -z "$CGID" ]]; then
+        echo "cgid is not enabled and is required."
+        a2enmod cgid
         systemctl restart apache2
     fi
 }
@@ -130,11 +170,10 @@ function check_rewrite() {
 # Enable and disable the required Apache modules as needed to configure a new
 # virtual host.
 function set_apache_modules_for_cgi() {
-    check_event
-    check_worker
-    check_cgid
-
     check_prefork
-    check_cgi
+    check_worker
+
+    check_event
+    check_cgid
     check_rewrite
 }

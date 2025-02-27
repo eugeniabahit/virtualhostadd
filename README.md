@@ -6,7 +6,7 @@
 
 ## **Types of virtual hosts supported:**
 
-1. **PHP-based virtual hosts:** configured to use `mod_php`, allowing seamless execution of PHP applications.
+1. **PHP-based virtual hosts:** configured to use `PHP FastCGI`, allowing seamless and fast execution of PHP applications.
 2. **CGI-based virtual hosts**: configured using the Apache `cgi` module, setting up a Python front controller by default that can be adapted to other scripting languages such as Perl, Ruby, or Bash, among others.
 
 
@@ -37,16 +37,16 @@
 
 ```bash
 # Download the latest Debian package
-wget https://gitlab.com/eugeniabahit/virtualhostadd/-/raw/v2.2-beta/vhostadd_2.2~beta1_all.deb
+wget https://gitlab.com/eugeniabahit/virtualhostadd/-/raw/v2.2-beta/vhostadd_2.2~beta2_all.deb
 
 # Install the vhostadd command-line tool
-sudo apt install ./vhostadd_2.2~beta1_all.deb
+sudo apt install ./vhostadd_2.2~beta2_all.deb
 ```
 
 ## **Manual Installation**
 
 **Requirements:**
-- `apache2, python3 (>=3.2), php (>=7), tree, python3-pip`
+- `apache2, python3 (>=3.11), php (>=7), tree, python3-pip`
 
 **Optional:**
 - `bzr`
@@ -73,14 +73,15 @@ To **build a Debian package** execute `build.sh`:
 ## **Syntax**
 
 ```bash
-vhostadd [{-h,--help}] [{-h,--version}] -s HOST [-l {php,python,cgi}] [-tls]
+vhostadd [{-h,--help}] [{-h,--version}] -s HOST [-l {php,python,cgi}] [-tls] [--h2={true,false}]
 ```
 
 ### **Options:**
 - `-s` (mandatory) → Specifies the hostname of the virtual host.
-- `-l` (optional) → Defines the language to create a language-based virtual host. Default: `python`.
+- `-l` (optional) → Defines the language to create a language-based virtual host. Default: `php`.
     - Accepts `php`, `py`, or `cgi` (where `python` and `cgi` are synonyms).
-- `-tls` (optional) → If present, adds a Let’s Encrypt certificate for the virtual host.
+- `-tls` (optional) → If present, adds a Let’s Encrypt certificate for the virtual host. Default: `false`.
+- `--h2` (optional) → Disables HTTP/2 compatibility when set to `false`. Default: `true`.
 
 ### **Examples**
 
@@ -103,6 +104,19 @@ vhostadd -s subdomain.mynewhost.com -l php
 vhostadd -s mynewhost.com -tls
 vhostadd -s mynewhost.com -l cgi -tls
 vhostadd -s subdomain.mynewhost.com -l php -tls
+```
+
+#### Disabling HTTP/2 Compatibility
+```bash
+vhostadd -s mynewhost.com --h2=false
+vhostadd -s mynewhost.com -l cgi --h2=false
+vhostadd -s subdomain.mynewhost.com -l php --h2=false
+```
+
+Note that **the following two directives are equivalent** since the default value of `--h2` is `true`.
+```bash
+vhostadd -s mynewhost.com -l cgi -tls --h2=true
+vhostadd -s mynewhost.com -l cgi -tls
 ```
 
 

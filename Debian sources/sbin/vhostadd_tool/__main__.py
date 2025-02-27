@@ -58,6 +58,18 @@ argp.add_argument(
     help="If present, install a TLS certificate signed by Let's Encrypt"
 )
 
+
+# HTTP/2 argument
+argp.add_argument(
+    '--h2',
+    dest='h2',
+    choices=['true', 'false'],
+    default='true',
+    type=str,
+    required=False,
+    help='Enable (true) or disable (false) HTTP/2 compatibility. Default: true.'
+)
+
 args = argp.parse_args()
 
 apptype = 'py' if args.lang in ('python', 'cgi') else 'php'
