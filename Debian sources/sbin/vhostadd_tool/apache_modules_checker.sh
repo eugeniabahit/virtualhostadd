@@ -55,7 +55,7 @@ function check_php_module() {
 function check_fcgi() {
     PHP_VERSION=$1
     PHP_FPM=$(command apachectl -M | grep -i fcgid)
-    if [[ ! -z "$PHP_FPM" ]];
+    if [[ ! -z "$PHP_FPM" ]]; then
         apt install php-fpm  # fcgid
         apt install libapache2-mod-fcgi
         a2enconf php$PHP_VERSION-fpm
