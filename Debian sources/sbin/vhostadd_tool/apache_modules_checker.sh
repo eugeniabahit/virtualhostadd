@@ -70,7 +70,7 @@ function check_fcgi() {
 # If the module is disabled, enable it using a2enmod
 function check_proxy_fcgi() {
     PROXY=$(command apachectl -M | grep -i proxy_fcgi)
-    if [[ ! -z "$PROXY" ]];
+    if [[ ! -z "$PROXY" ]]; then
         a2enmod proxy_fcgi
     fi
 }
