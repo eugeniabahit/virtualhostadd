@@ -143,7 +143,7 @@ function check_prefork() {
 
 # Check whether the cgid module is enabled on the Apache HTTP Server.
 # If the module is not enabled, enable it using a2enmod.
-function check_cgi() {
+function check_cgid() {
     CGID=$(command apachectl -M | grep -i cgid)
 
     if [[ -z "$CGID" ]]; then
